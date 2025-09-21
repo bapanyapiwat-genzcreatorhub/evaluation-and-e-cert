@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Z Top Sales - Evaluation</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="https://ba.pim.ac.th/wp/wp-content/uploads/2025/09/logo.png" alt="PIM BA Gen Z Logos">
+            <p>คณะบริหารธุรกิจ สถาบันการจัดการปัญญาภิวัฒน์</p>
+            <h2>โครงการ Gen Z Top Sales</h2>
+            <p>ระบบประเมินผล และ E-Certificate</p>
+        </header>
+
+        <main id="landing-card" class="card">
+            <div class="icon">📄</div>
+            <h2>ร่วมตอบแบบประเมินผล และ รับ E-Certificate</h2>
+            <p>กรุณาตอบแบบประเมินหลังจากเข้าร่วมโครงการ</p>
+            <div class="info-box">
+                <p>🕒 ใช้เวลา: ประมาณ 1-2 นาที</p>
+                <p>📝 จำนวนคำถาม: 11 ข้อ</p>
+            </div>
+            <button id="start-btn" class="action-button">เริ่มทำแบบประเมิน ➔</button>
+        </main>
+
+        <main id="form-card-part1" class="card" style="display: none;">
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3>
+                <button class="back-button">← กลับหน้าหลัก</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 0%;"></div>
+                </div><span>0%</span>
+            </div>
+            <form id="evaluation-form-part1">
+                <h4>ส่วนที่ 1: ข้อมูลส่วนตัว</h4>
+                <div class="form-group"><label>กรุณาระบุคำนำหน้า</label>
+                    <div class="radio-group"><label><input type="radio" name="prefix" value="นาย"
+                                required>นาย</label><label><input type="radio" name="prefix" value="นาง">
+                            นาง</label><label><input type="radio" name="prefix" value="นางสาว"> นางสาว</label></div>
+                </div>
+                <div class="form-group"><label for="firstName">กรุณาระบุ ชื่อ</label><input type="text" id="firstName"
+                        required></div>
+                <div class="form-group"><label for="lastName">กรุณาระบุ นามสกุล</label><input type="text" id="lastName"
+                        required></div>
+                <div class="form-group"><label for="studentId">รหัสนักศึกษา</label><input type="text" id="studentId"
+                        required></div>
+                <div class="form-group"><label for="mobile">เบอร์มือถือ</label><input type="tel" id="mobile" required>
+                </div>
+                <div class="form-group"><label for="email">อีเมล</label><input type="email" id="email" required></div>
+                <div class="form-group"><label>สถานที่เรียน</label>
+                    <div class="radio-group"><label><input type="radio" name="campus" value="แจ้งวัฒนะ"
+                                required>แจ้งวัฒนะ</label><label><input type="radio" name="campus"
+                                value="วิทยาเขตอีอีซี">วิทยาเขตอีอีซี</label><label><input type="radio" name="campus"
+                                value="ศูนย์การเรียน">ศูนย์การเรียน</label></div>
+                </div>
+                <button type="submit" class="action-button next-button">ถัดไป →</button>
+            </form>
+        </main>
+
+        <main id="form-card-part2" class="card" style="display: none;">
+            <div class="summary-box">
+                <div><span id="summary-prefix-name-p2"></span> (<span
+                        id="summary-lastname-p2"></span>)<br><small>(รหัสนักศึกษา: <span
+                            id="summary-studentid-p2"></span>)</small><br><small>(สถานที่เรียน: <span
+                            id="summary-campus-p2"></span>)</small></div>
+                <div class="summary-right">(<span id="summary-email-p2"></span>)<br><button class="edit-button">✎
+                        แก้ไขข้อมูล</button></div>
+            </div>
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 20%;"></div>
+                </div><span>20%</span>
+            </div>
+            <form id="evaluation-form-part2">
+                <h4>ส่วนที่ 2: ด้านวิทยากร</h4>
+                <div class="likert-group"><label>การถ่ายทอดความรู้ของวิทยากรมีความชัดเจน</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q1"
+                                value="5">5</label><label><input type="radio" name="q1" value="4">4</label><label><input
+                                type="radio" name="q1" value="3">3</label><label><input type="radio" name="q1"
+                                value="2">2</label><label><input type="radio" name="q1" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>สามารถอธิบายเนื้อหาได้ชัดเจนและตรงประเด็น</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q2"
+                                value="5">5</label><label><input type="radio" name="q2" value="4">4</label><label><input
+                                type="radio" name="q2" value="3">3</label><label><input type="radio" name="q2"
+                                value="2">2</label><label><input type="radio" name="q2" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>การเปิดโอกาสให้ซักถามแลกเปลี่ยนเรียนรู้</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q3"
+                                value="5">5</label><label><input type="radio" name="q3" value="4">4</label><label><input
+                                type="radio" name="q3" value="3">3</label><label><input type="radio" name="q3"
+                                value="2">2</label><label><input type="radio" name="q3" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>การตรงต่อเวลาของวิทยากร</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q4"
+                                value="5">5</label><label><input type="radio" name="q4" value="4">4</label><label><input
+                                type="radio" name="q4" value="3">3</label><label><input type="radio" name="q4"
+                                value="2">2</label><label><input type="radio" name="q4" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <button type="submit" class="action-button next-button">ถัดไป →</button>
+            </form>
+        </main>
+
+        <main id="form-card-part3" class="card" style="display: none;">
+            <div class="summary-box">
+                <div><span id="summary-prefix-name-p3"></span> (<span
+                        id="summary-lastname-p3"></span>)<br><small>(รหัสนักศึกษา: <span
+                            id="summary-studentid-p3"></span>)</small><br><small>(สถานที่เรียน: <span
+                            id="summary-campus-p3"></span>)</small></div>
+                <div class="summary-right">(<span id="summary-email-p3"></span>)<br><button class="edit-button">✎
+                        แก้ไขข้อมูล</button></div>
+            </div>
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%;"></div>
+                </div><span>40%</span>
+            </div>
+            <form id="evaluation-form-part3">
+                <h4>ส่วนที่ 2: ด้านความรู้ความเข้าใจ</h4>
+                <div class="likert-group"><label>ความรู้ความเข้าใจก่อนการอบรม</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q5"
+                                value="5">5</label><label><input type="radio" name="q5" value="4">4</label><label><input
+                                type="radio" name="q5" value="3">3</label><label><input type="radio" name="q5"
+                                value="2">2</label><label><input type="radio" name="q5" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>ความรู้ความเข้าใจหลังอบรม</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q6"
+                                value="5">5</label><label><input type="radio" name="q6" value="4">4</label><label><input
+                                type="radio" name="q6" value="3">3</label><label><input type="radio" name="q6"
+                                value="2">2</label><label><input type="radio" name="q6" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <button type="submit" class="action-button next-button">ถัดไป →</button>
+            </form>
+        </main>
+
+        <main id="form-card-part4" class="card" style="display: none;">
+            <div class="summary-box">
+                <div><span id="summary-prefix-name-p4"></span> (<span
+                        id="summary-lastname-p4"></span>)<br><small>(รหัสนักศึกษา: <span
+                            id="summary-studentid-p4"></span>)</small><br><small>(สถานที่เรียน: <span
+                            id="summary-campus-p4"></span>)</small></div>
+                <div class="summary-right">(<span id="summary-email-p4"></span>)<br><button class="edit-button">✎
+                        แก้ไขข้อมูล</button></div>
+            </div>
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%;"></div>
+                </div><span>60%</span>
+            </div>
+            <form id="evaluation-form-part4">
+                <h4>ส่วนที่ 2: ด้านการนำความรู้ไปใช้</h4>
+                <div class="likert-group"><label>สามารถนำความรู้ที่ได้รับไปปรับในการปฏิบัติงานได้</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q7"
+                                value="5">5</label><label><input type="radio" name="q7" value="4">4</label><label><input
+                                type="radio" name="q7" value="3">3</label><label><input type="radio" name="q7"
+                                value="2">2</label><label><input type="radio" name="q7" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>สามารถนำความรู้ไปเผยแพร่/ถ่ายทอดแก่เพื่อนร่วมงานได้</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q8"
+                                value="5">5</label><label><input type="radio" name="q8" value="4">4</label><label><input
+                                type="radio" name="q8" value="3">3</label><label><input type="radio" name="q8"
+                                value="2">2</label><label><input type="radio" name="q8" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <button type="submit" class="action-button next-button">ถัดไป →</button>
+            </form>
+        </main>
+
+        <main id="form-card-part5" class="card" style="display: none;">
+            <div class="summary-box">
+                <div><span id="summary-prefix-name-p5"></span> (<span
+                        id="summary-lastname-p5"></span>)<br><small>(รหัสนักศึกษา: <span
+                            id="summary-studentid-p5"></span>)</small><br><small>(สถานที่เรียน: <span
+                            id="summary-campus-p5"></span>)</small></div>
+                <div class="summary-right">(<span id="summary-email-p5"></span>)<br><button class="edit-button">✎
+                        แก้ไขข้อมูล</button></div>
+            </div>
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 80%;"></div>
+                </div><span>80%</span>
+            </div>
+            <form id="evaluation-form-part5">
+                <h4>ส่วนที่ 2: ด้านการดำเนินโครงการ</h4>
+                <div class="likert-group"><label>ความเหมาะสมรูปแบบ/สถานที่ในการจัดโครงการ</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q9"
+                                value="5">5</label><label><input type="radio" name="q9" value="4">4</label><label><input
+                                type="radio" name="q9" value="3">3</label><label><input type="radio" name="q9"
+                                value="2">2</label><label><input type="radio" name="q9" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>ความพร้อมของอุปกรณ์และสื่อใช้</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q10"
+                                value="5">5</label><label><input type="radio" name="q10"
+                                value="4">4</label><label><input type="radio" name="q10"
+                                value="3">3</label><label><input type="radio" name="q10"
+                                value="2">2</label><label><input type="radio" name="q10" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <div class="likert-group"><label>ระยะเวลาในการอบรม</label>
+                    <div class="likert-scale"><span>มากที่สุด</span><label><input type="radio" name="q11"
+                                value="5">5</label><label><input type="radio" name="q11"
+                                value="4">4</label><label><input type="radio" name="q11"
+                                value="3">3</label><label><input type="radio" name="q11"
+                                value="2">2</label><label><input type="radio" name="q11" value="1"
+                                required>1</label><span>น้อยที่สุด</span></div>
+                </div>
+                <button type="submit" class="action-button next-button">ถัดไป →</button>
+            </form>
+        </main>
+
+        <main id="form-card-part6" class="card" style="display: none;">
+            <div class="summary-box">
+                <div><span id="summary-prefix-name-p6"></span> (<span
+                        id="summary-lastname-p6"></span>)<br><small>(รหัสนักศึกษา: <span
+                            id="summary-studentid-p6"></span>)</small><br><small>(สถานที่เรียน: <span
+                            id="summary-campus-p6"></span>)</small></div>
+                <div class="summary-right">(<span id="summary-email-p6"></span>)<br><button class="edit-button">✎
+                        แก้ไขข้อมูล</button></div>
+            </div>
+            <div class="form-header">
+                <h3>ระบบประเมินผล</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <div class="progress-section"><span>ความก้าวหน้า</span>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%;"></div>
+                </div><span>100%</span>
+            </div>
+            <form id="evaluation-form-part6">
+                <h4>ส่วนที่ 2: ข้อเสนอแนะอื่นๆ</h4>
+                <div class="form-group"><label for="suggestions">ข้อเสนอแนะเพิ่มเติม</label><textarea id="suggestions"
+                        name="suggestions" rows="4"></textarea></div>
+                <button type="submit" class="action-button next-button">ส่งแบบประเมิน</button>
+            </form>
+        </main>
+
+        <main id="certificate-confirmation-card" class="card" style="display: none;">
+            <div class="form-header">
+                <h3>ระบบ E-Certificate</h3><button class="back-button">← ย้อนกลับ</button>
+            </div>
+            <p style="text-align: left; margin-top: 1.5rem;">โปรดยืนยันข้อมูลส่วนตัวของท่านก่อนรับ E-Certificate</p>
+            <div class="confirmation-box">
+                <div class="conf-row">
+                    <span class="conf-label">ชื่อ-นามสกุล:</span>
+                    <span class="conf-data" id="cert-fullname"></span>
+                </div>
+                <div class="conf-row">
+                    <span class="conf-label">รหัสนักศึกษา:</span>
+                    <span class="conf-data" id="cert-studentId"></span>
+                </div>
+                <div class="conf-row">
+                    <span class="conf-label">เบอร์มือถือ:</span>
+                    <span class="conf-data" id="cert-mobile"></span>
+                </div>
+                <div class="conf-row">
+                    <span class="conf-label">อีเมล:</span>
+                    <span class="conf-data" id="cert-email"></span>
+                </div>
+                <div class="conf-row">
+                    <span class="conf-label">สถานที่เรียน:</span>
+                    <span class="conf-data" id="cert-campus"></span>
+                </div>
+            </div>
+    <div class="consent-group"><label><input type="checkbox"
+                id="consent-checkbox">ข้าพเจ้ายินยอมรับว่าจะไม่สามารถแก้ไขข้อมูลได้ในภายหลัง</label></div>
+    <div class="button-group">
+        <button class="back-button edit-button">✎ แก้ไขข้อมูล</button>
+        <button id="cert-confirm-btn" class="action-button">ถัดไป →</button>
+    </div>
+    </main>
+
+    <main id="success-card" class="card" style="display: none;">
+        <div class="form-header" style="border-bottom: none;">
+            <h3>ระบบ E-Certificate</h3>
+        </div>
+        <h4>เสร็จสิ้นการดำเนินการเรียบร้อยแล้ว</h4>
+        <p style="margin-bottom: 1.5rem;">ใบประกาศนียบัตรอิเล็กทรอนิกส์ (E-Certificate) ของท่าน<br>จะถูกจัดส่งไปยัง
+            E-mail ที่ท่านได้ลงทะเบียนไว้</p>
+        <div class="success-icon"><span>✔</span></div>
+        <p><strong><span id="success-email"></span></strong></p>
+        <p style="font-size: 0.9rem; color: #555;">กรุณาตรวจสอบกล่องจดหมาย (Inbox)<br>หรือโฟลเดอร์ Junk/Spam
+            หากไม่พบอีเมลภายใน 24 ชั่วโมง</p>
+        <div class="button-group" style="margin-top: 2rem; flex-direction: column;">
+            <button id="view-scores-btn" class="action-button">📊 ดูคะแนนประเมิน</button>
+            <button id="back-to-home-btn" class="back-button">🏠 กลับไปยังหน้าหลัก</button>
+        </div>
+    </main>
+
+    </div>
+</body>
+
+<script type="module">
+    // 1. Import functions from the Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getDatabase, ref, update } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+
+    // 2. Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyD_7eO7WoAm5CIQlCIcnYJfIXRJu35NJg4",
+        authDomain: "genzcreatorhub-firebase.firebaseapp.com",
+        databaseURL: "https://genzcreatorhub-firebase-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "genzcreatorhub-firebase",
+        storageBucket: "genzcreatorhub-firebase.firebasestorage.app",
+        messagingSenderId: "550010826564",
+        appId: "1:550010826564:web:2751d7e0530c80bd4eb111",
+        measurementId: "G-B0QRMC1P6S"
+    };
+
+    // 3. Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // --- ดึง Element ต่างๆ ---
+    const container = document.querySelector('.container');
+    const allCards = document.querySelectorAll('.card');
+    const forms = document.querySelectorAll('form');
+
+    let currentStudentId = null;
+    let personalData = {};
+    let evaluationAnswers = {};
+    const STORAGE_KEY = 'evaluationFormData';
+
+    // --- Functions ---
+    function showCard(cardId) {
+        allCards.forEach(card => card.style.display = 'none');
+        const cardToShow = document.getElementById(cardId);
+        if (cardToShow) cardToShow.style.display = 'block';
+    }
+
+    function updateAllSummaries(data) {
+        document.querySelectorAll('.summary-box').forEach((box) => {
+            box.querySelector('[id^="summary-prefix-name"]').innerText = data.prefix + ' ' + data.firstName;
+            box.querySelector('[id^="summary-lastname"]').innerText = data.lastName;
+            box.querySelector('[id^="summary-studentid"]').innerText = data.studentId;
+            box.querySelector('[id^="summary-email"]').innerText = data.email;
+            box.querySelector('[id^="summary-campus"]').innerText = data.campus;
+        });
+    }
+
+    function populateConfirmationData(data) {
+        const fullName = `${data.prefix} ${data.firstName} ${data.lastName}`;
+        document.getElementById('cert-fullname').innerText = fullName;
+        document.getElementById('cert-studentId').innerText = data.studentId;
+        document.getElementById('cert-mobile').innerText = data.mobile;
+        document.getElementById('cert-email').innerText = data.email;
+        document.getElementById('cert-campus').innerText = data.campus;
+    }
+
+    function handleEditInfo() {
+        Swal.fire({
+            title: 'แก้ไขข้อมูลส่วนตัว',
+            html: `
+                <div id="swal-form" style="text-align: left;">
+                    <div class="form-group"><label>คำนำหน้า</label><div class="radio-group"><label><input type="radio" name="swal-prefix" value="นาย" ${personalData.prefix === 'นาย' ? 'checked' : ''}> นาย</label><label><input type="radio" name="swal-prefix" value="นาง" ${personalData.prefix === 'นาง' ? 'checked' : ''}> นาง</label><label><input type="radio" name="swal-prefix" value="นางสาว" ${personalData.prefix === 'นางสาว' ? 'checked' : ''}> นางสาว</label></div></div>
+                    <div class="form-group"><label for="swal-firstName">ชื่อ</label><input type="text" id="swal-firstName" class="swal2-input" value="${personalData.firstName || ''}"></div>
+                    <div class="form-group"><label for="swal-lastName">นามสกุล</label><input type="text" id="swal-lastName" class="swal2-input" value="${personalData.lastName || ''}"></div>
+                    <div class="form-group"><label for="swal-studentId">รหัสนักศึกษา (ไม่สามารถแก้ไขได้)</label><input type="text" id="swal-studentId" class="swal2-input" value="${personalData.studentId || ''}" disabled></div>
+                    <div class="form-group"><label for="swal-mobile">เบอร์มือถือ</label><input type="tel" id="swal-mobile" class="swal2-input" value="${personalData.mobile || ''}"></div>
+                    <div class="form-group"><label for="swal-email">อีเมล</label><input type="email" id="swal-email" class="swal2-input" value="${personalData.email || ''}"></div>
+                    <div class="form-group"><label>สถานที่เรียน</label><div class="radio-group"><label><input type="radio" name="swal-campus" value="แจ้งวัฒนะ" ${personalData.campus === 'แจ้งวัฒนะ' ? 'checked' : ''}> แจ้งวัฒนะ</label><label><input type="radio" name="swal-campus" value="วิทยาเขตอีอีซี" ${personalData.campus === 'วิทยาเขตอีอีซี' ? 'checked' : ''}> วิทยาเขตอีอีซี</label><label><input type="radio" name="swal-campus" value="ศูนย์การเรียน" ${personalData.campus === 'ศูนย์การเรียน' ? 'checked' : ''}> ศูนย์การเรียน</label></div></div>
+                </div>
+            `,
+            confirmButtonText: 'บันทึก', cancelButtonText: 'ยกเลิก', showCancelButton: true, confirmButtonColor: '#7367f0', cancelButtonColor: '#d33', focusConfirm: false,
+            preConfirm: () => {
+                const prefix = document.querySelector('input[name="swal-prefix"]:checked');
+                const campus = document.querySelector('input[name="swal-campus"]:checked');
+                const newValues = {
+                    prefix: prefix ? prefix.value : null,
+                    firstName: document.getElementById('swal-firstName').value,
+                    lastName: document.getElementById('swal-lastName').value,
+                    mobile: document.getElementById('swal-mobile').value,
+                    email: document.getElementById('swal-email').value,
+                    campus: campus ? campus.value : null
+                };
+                if (Object.values(newValues).some(v => !v)) {
+                    Swal.showValidationMessage(`กรุณากรอกข้อมูลให้ครบถ้วน`);
+                    return false;
+                }
+                return newValues;
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Object.assign(personalData, result.value);
+                const studentRef = ref(database, 'evaluations/' + currentStudentId);
+                update(studentRef, result.value)
+                    .then(() => {
+                        updateAllSummaries(personalData);
+                        populateConfirmationData(personalData);
+                        Swal.fire('บันทึกสำเร็จ!', 'ข้อมูลของคุณถูกอัปเดตแล้ว', 'success');
+                    })
+                    .catch(error => Swal.fire('เกิดข้อผิดพลาด!', 'ไม่สามารถบันทึกข้อมูลได้: ' + error.message, 'error'));
+            }
+        });
+    }
+
+    function saveState(cardId, data, answers) {
+        const state = { currentCardId: cardId, formData: data, answers: answers };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // --- Event Listeners สำหรับปุ่มต่างๆ ---
+    document.getElementById('start-btn').addEventListener('click', () => showCard('form-card-part1'));
+    document.querySelectorAll('.edit-button').forEach(btn => btn.addEventListener('click', handleEditInfo));
+    document.querySelectorAll('.back-button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const currentCard = e.target.closest('.card');
+            const currentCardId = currentCard.id;
+            let targetCardId = '';
+            if (currentCardId === 'form-card-part1') { targetCardId = 'landing-card'; localStorage.removeItem(STORAGE_KEY); }
+            else if (currentCardId === 'certificate-confirmation-card') { targetCardId = 'form-card-part6'; }
+            else {
+                const currentPart = parseInt(currentCardId.slice(-1));
+                if (currentPart > 1) { targetCardId = `form-card-part${currentPart - 1}`; }
+            }
+            if (targetCardId) { showCard(targetCardId); saveState(targetCardId, personalData, evaluationAnswers); }
+        });
+    });
+
+    document.getElementById('cert-confirm-btn').addEventListener('click', () => {
+        if (!document.getElementById('consent-checkbox').checked) {
+            Swal.fire('กรุณายืนยัน', 'โปรดทำเครื่องหมายเพื่อยอมรับเงื่อนไข', 'warning');
+            return;
+        }
+
+        // แสดง Pop-up ว่ากำลังดำเนินการ
+        Swal.fire({
+            title: 'กำลังดำเนินการ',
+            text: 'ระบบกำลังสร้างใบประกาศนียบัตรและส่งอีเมล...',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzzRWjKrRGDlJXO5pD1t5Cwx1Aqq8GVdJ0joF99KB-qImQB99ojyYJ1WPD_R9KL9D4/exec'; // ใส่ Web App URL ของคุณ
+
+        // แก้ไข fetch ให้รอฟังผล (ลบ mode: 'no-cors')
+        fetch(WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({ studentId: currentStudentId })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // เมื่อ Backend ทำงานสำเร็จจริงๆ
+                    localStorage.removeItem(STORAGE_KEY);
+                    document.getElementById('success-email').innerText = personalData.email;
+                    Swal.close(); // ปิด Pop-up "กำลังดำเนินการ"
+                    showCard('success-card');
+                } else {
+                    // ถ้า Backend แจ้งว่ามี Error
+                    throw new Error(data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error triggering script:", error);
+                Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถสร้าง Certificate ได้: ' + error.message, 'error');
+            });
+    });
+
+    document.getElementById('back-to-home-btn').addEventListener('click', () => location.reload());
+    document.getElementById('view-scores-btn').addEventListener('click', () => {
+        let scoresHtml = '<div style="text-align: left; padding: 0 1rem; max-height: 300px; overflow-y: auto;">';
+        // ทำให้ Key ดูสวยงามขึ้น
+        const friendlyKeys = {
+            q1: "ความชัดเจนของวิทยากร", q2: "เนื้อหาตรงประเด็น", q3: "การเปิดโอกาสซักถาม", q4: "การตรงต่อเวลา",
+            q5: "ความเข้าใจก่อนอบรม", q6: "ความเข้าใจหลังอบรม", q7: "การนำไปปฏิบัติงาน", q8: "การนำไปเผยแพร่",
+            q9: "ความเหมาะสมของรูปแบบ", q10: "ความพร้อมอุปกรณ์", q11: "ความเหมาะสมของเวลา", suggestions: "ข้อเสนอแนะ"
+        };
+        for (const key in evaluationAnswers) {
+            const friendlyKey = friendlyKeys[key] || key;
+            scoresHtml += `<p style="margin: 8px 0;"><strong>${friendlyKey}:</strong> <span style="color: #007bff;">${evaluationAnswers[key]}</span></p>`;
+        }
+        scoresHtml += '</div>';
+        Swal.fire({
+            title: '<strong>คะแนนประเมิน</strong>', icon: 'info', html: scoresHtml, showCloseButton: true,
+            focusConfirm: false, confirmButtonText: 'ปิด', confirmButtonColor: '#7367f0'
+        });
+    });
+
+    // --- Form Submit Handlers ---
+    forms.forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const part = parseInt(form.id.slice(-1));
+            let dataToUpdate = {};
+
+            if (part === 1) {
+                currentStudentId = document.getElementById('studentId').value;
+                if (!currentStudentId) { Swal.fire('ข้อมูลไม่ครบ', 'กรุณากรอกรหัสนักศึกษา', 'warning'); return; }
+                personalData = {
+                    prefix: document.querySelector('input[name="prefix"]:checked')?.value || '',
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    studentId: currentStudentId,
+                    mobile: document.getElementById('mobile').value,
+                    email: document.getElementById('email').value,
+                    campus: document.querySelector('input[name="campus"]:checked')?.value || '',
+                    timestamp: new Date().toISOString()
+                };
+                dataToUpdate = personalData;
+            } else {
+                const inputs = form.querySelectorAll('input:checked, textarea');
+                inputs.forEach(input => {
+                    const key = input.name || input.id;
+                    dataToUpdate[key] = input.value;
+                });
+                Object.assign(evaluationAnswers, dataToUpdate);
+            }
+
+            if (!currentStudentId) return;
+
+            const studentRef = ref(database, 'evaluations/' + currentStudentId);
+            update(studentRef, dataToUpdate)
+                .then(() => {
+                    console.log(`Part ${part} Data saved!`);
+                    let nextCardId = '';
+                    if (part < forms.length) {
+                        nextCardId = `form-card-part${part + 1}`;
+                        updateAllSummaries(personalData);
+                        showCard(nextCardId);
+                    } else {
+                        nextCardId = 'certificate-confirmation-card';
+                        populateConfirmationData(personalData);
+                        showCard(nextCardId);
+                    }
+                    saveState(nextCardId, personalData, evaluationAnswers);
+                })
+                .catch(error => Swal.fire('เกิดข้อผิดพลาด', `ไม่สามารถบันทึกข้อมูลได้: ${error.message}`, 'error'));
+        });
+    });
+
+    // --- โค้ดโหลดสถานะเดิม ---
+    (function loadState() {
+        const savedStateJSON = localStorage.getItem(STORAGE_KEY);
+        if (savedStateJSON) {
+            const savedState = JSON.parse(savedStateJSON);
+            personalData = savedState.formData;
+            evaluationAnswers = savedState.answers || {};
+            currentStudentId = personalData.studentId;
+
+            showCard(savedState.currentCardId);
+
+            if (savedState.currentCardId !== 'landing-card' && savedState.currentCardId !== 'form-card-part1') {
+                updateAllSummaries(personalData);
+            }
+            if (savedState.currentCardId === 'certificate-confirmation-card') {
+                populateConfirmationData(personalData);
+            }
+        }
+    })();
+</script>
+</body>
+
+</html>
